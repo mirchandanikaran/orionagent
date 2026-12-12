@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#02060b">
+<title>ORION · Vault</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2l12 7v14l-12 7-12-7V9z' fill='none' stroke='%2322d3ee' stroke-width='3'/><circle cx='16' cy='16' r='5' fill='%2322d3ee'/></svg>">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="ORION">
+<link rel="stylesheet" href="/static/files.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path class="hex" d="M24 3l18 10.5v21L24 45 6 34.5v-21z"/><circle class="r1" cx="24" cy="24" r="12"/><circle class="core" cx="24" cy="24" r="5"/></svg>
+    <div><b>ORION VAULT</b><small>shared files · secure file core</small></div>
+  </div>
+  <a class="btn ghost" href="/">← <span>Dashboard</span></a>
+  <button class="btn ghost hidden" id="logout">Lock</button>
+</header>
+
+<form id="login" class="hidden" autocomplete="on">
+  <div class="vault">
+    <svg viewBox="0 0 240 240" aria-hidden="true">
+      <circle class="v1" cx="120" cy="120" r="112"/>
+      <circle class="v2" cx="120" cy="120" r="96"/>
+      <circle class="v3" cx="120" cy="120" r="78"/>
+      <circle class="v4" cx="120" cy="120" r="60"/>
+      <g class="lock"><rect x="93" y="113" width="54" height="44" rx="8"/><path class="shackle" d="M103 113v-13a17 17 0 0 1 34 0v13"/><path d="M120 129v12"/></g>
+    </svg>
+  </div>
+  <h1 id="vtitle">Access restricted</h1>
+  <p>Enter the server's <b>root password</b></p>
+  <div class="field"><input type="password" id="pw" autocomplete="current-password" placeholder="••••••••" aria-label="Root password" required></div>
+  <button class="btn primary">Unlock vault</button>
+  <div class="lmsg" id="lmsg" role="status"></div>
+</form>
+
+<main id="browser" class="hidden">
+  <section class="hud">
+    <div class="gauge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="50"/><circle class="arc" id="arc" cx="60" cy="60" r="50"/></svg>
+      <div><b id="pct">--</b><small>used</small></div>
+    </div>
+    <div class="stat"><small>Free space</small><b id="s-free">—</b></div>
+    <div class="stat"><small>Items here</small><b id="s-count">—</b></div>
+    <div class="stat"><small>Files here</small><b id="s-size">—</b></div>
+  </section>
+
+  <nav id="crumbs" aria-label="Folder path"></nav>
+
+  <section class="tools">
+    <input type="search" id="q" placeholder="Filter this folder…" aria-label="Filter this folder" autocomplete="off">
+    <select id="sort" aria-label="Sort by"><option value="name">Name</option><option value="new">Newest</option><option value="size">Largest</option></select>
+    <button class="btn" id="view" title="Switch between grid and list"></button>
+    <button class="btn" id="selall">Select all</button>
+    <button class="btn" id="zipall" title="Download everything in this folder as a zip">⤓ All</button>
+    <button class="btn" id="mkdir">+ Folder</button>
+    <label class="btn primary">⤒ Upload<input type="file" id="up" multiple hidden></label>
+  </section>
+
+  <section id="grid"></section>
+  <div id="empty" class="empty hidden"></div>
+</main>
+
+<div id="selbar" class="hidden"><span id="selinfo"></span><button class="btn primary" id="seldl">⤓ Download</button><button class="btn ghost" id="selclear">Clear</button></div>
+<div id="dock" class="hidden"><div id="upname"></div><div class="prog"><b id="upbar"></b></div><small id="upinfo"></small></div>
+<div id="drop" class="hidden"><div><span>⤒</span><b>Release to upload</b></div></div>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><form method="dialog"><h2 id="d-title"></h2><p id="d-body"></p><input id="d-input" autocomplete="off"><div class="row"><button class="btn primary" id="d-yes" value="yes">OK</button><button class="btn ghost" value="no" formnovalidate>Cancel</button></div></form></dialog>
+
+<script src="/static/files.js"></script>
+<script src="/static/pwa.js"></script>
+</body>
+</html>

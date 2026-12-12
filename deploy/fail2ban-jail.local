@@ -1,0 +1,23 @@
+# 5 failed logins in 10 minutes bans the address for an hour, longer for repeat offenders.
+[sshd]
+enabled = true
+backend = systemd
+banaction = ufw
+ignoreip = 127.0.0.1/8 ::1 100.64.0.0/10
+findtime = 10m
+maxretry = 5
+bantime = 1h
+bantime.increment = true
+bantime.maxtime = 1w
+
+[orion]
+enabled = true
+backend = systemd
+journalmatch = _SYSTEMD_UNIT=orion.service
+banaction = ufw
+ignoreip = 127.0.0.1/8 ::1 100.64.0.0/10
+findtime = 10m
+maxretry = 5
+bantime = 1h
+bantime.increment = true
+bantime.maxtime = 1w

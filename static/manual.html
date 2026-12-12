@@ -1,0 +1,212 @@
+<section id="m-start" data-k="start begin open url address link tailscale certificate warning install home screen app">
+  <h2>1 · Getting started</h2>
+  <p><b>ORION</b> (Operational Real-time Infrastructure Oversight Node) is the control room for your server. It shows live health, guards the server, takes voice commands, and looks after Ori the robot and Byte the dog.</p>
+  <h3>Open it</h3>
+  <table class="mt">
+    <tr><td>On your network</td><td><code>https://&lt;server-ip&gt;:8443</code></td></tr>
+    <tr><td>Anywhere (with Tailscale)</td><td><code>https://&lt;machine&gt;.&lt;tailnet&gt;.ts.net:8443</code></td></tr>
+  </table>
+  <ul>
+    <li>The first time, the browser warns about the certificate. Tap <b>Advanced → Proceed</b>. The certificate is made on the server itself, and the connection is still encrypted.</li>
+    <li>There is no login. Anyone who can reach the address can use ORION; see <a href="#m-safety">Safety</a>.</li>
+    <li>On a phone: Chrome menu <b>⋮ → Add to Home screen</b> makes it open full-screen like an app.</li>
+    <li>Away from home, keep the <b>Tailscale</b> app connected. Turn on Android's <b>Always-on VPN</b> for Tailscale so it stays connected.</li>
+  </ul>
+</section>
+
+<section id="m-nav" data-k="navigation tabs layout core talk pet shield system bottom bar header pill mic button">
+  <h2>2 · Finding your way</h2>
+  <p>On a phone, the bar at the bottom switches between five screens. On a computer, everything is on one page.</p>
+  <table class="mt">
+    <tr><td><b>Core</b></td><td>3D hologram, CPU / memory / temperature / disk gauges, 2-minute charts, per-core bars, alerts.</td></tr>
+    <tr><td><b>Talk</b></td><td>Ori and the voice console: chat history, text box, mic, suggestion chips, timers.</td></tr>
+    <tr><td><b>Pet</b></td><td>Byte the 3D dog, its stats and action buttons.</td></tr>
+    <tr><td><b>Shield</b></td><td>Defense grid: threat level, hardening checks, intrusion watch, devices, scans, lockdown.</td></tr>
+    <tr><td><b>System</b></td><td>Services, network, and the tabs: Processes, Logs, Ports, Connections, Lexicon, Maintenance.</td></tr>
+  </table>
+  <ul>
+    <li><b>Status pill</b> (top right): <span class="g">ONLINE</span> all good, <span class="a">CAUTION</span> strained or something to check, <span class="r">ALERT</span> critical.</li>
+    <li><b>Floating mic</b> (bottom right on phones): talk from any screen. The reply pops up in a card; tap the card to open the full conversation.</li>
+    <li><b>?</b> in the header opens this manual. You can also say <button class="try">open the manual</button>.</li>
+  </ul>
+</section>
+
+<section id="m-voice" data-k="voice speak talk microphone mic wake word orion space key listen speech">
+  <h2>3 · Talking to ORION</h2>
+  <ol>
+    <li>Tap the <b>mic</b> (or press <kbd>Space</kbd> on a computer) and speak. What it hears appears under the mic as you talk.</li>
+    <li>Stop speaking. ORION answers in about a second, out loud and in the chat.</li>
+    <li>Or just type in the box and press Enter. Typing works in every browser.</li>
+  </ol>
+  <ul>
+    <li><b>Speak replies</b>: turn the voice off and on. Saying <button class="try">mute</button> also turns it off.</li>
+    <li><b>Wake word "Orion"</b>: ORION keeps listening and acts when a sentence contains "Orion", e.g. <i>"Orion, status report"</i>. Saying just "Orion" makes it answer "Yes?" and listen for 10 seconds. When ORION asks you to confirm something, just say <i>"confirm"</i> or <i>"cancel"</i>, without the wake word. Works only while the page is open and on screen.</li>
+    <li>Voice input needs <b>Chrome, Edge or Safari</b> (not Firefox). In Chrome, your browser sends the audio to Google's speech service to turn it into text. ORION itself uses no AI.</li>
+    <li>Browsers stay silent until you tap the page once.</li>
+    <li><b>Files</b>: tap <b>Files</b> at the top, or say <i>"open the files"</i>, to browse, upload (button or drag and drop), download, rename and delete in the shared folder. Folders and ticked items download as one zip. It asks for the server's <b>root password</b> and signs you out after 30 idle minutes.</li>
+    <li><b>Install as an app</b> (needs the trusted Tailscale certificate): open the server's <code>ts.net</code> address with Tailscale on. Android Chrome: menu ⋮ → <i>Add to Home screen</i> → <i>Install</i>. Mac Safari: <i>File</i> → <i>Add to Dock</i>. Mac Chrome: the install icon in the address bar.</li>
+    <li><b>Server logs</b>: tap <b>Logs</b> at the top, or say <i>"open the server logs"</i>. Each command ORION receives is written there as <code>heard '…'</code>, so you can see what the mic understood.</li>
+  </ul>
+  <h3>It understands normal speech</h3>
+  <ul>
+    <li>Filler is ignored: <i>"Hey Orion, could you please…"</i>.</li>
+    <li>Chain commands with <b>and then</b>, <b>then</b>, a comma, or <b>and</b> before a new command: <button class="try">check the temperature and then tell me a joke</button></li>
+    <li>Misheard or different words are fixed using the dictionary: <button class="try">check the temprature</button>. The chat shows <i>"↳ understood as"</i> when it reworded you.</li>
+    <li>A single word on its own gets defined: <button class="try">serendipity</button></li>
+  </ul>
+</section>
+
+<section id="m-cmd" data-k="commands list reference examples server status cpu memory disk temperature services restart processes network">
+  <h2>4 · Command reference</h2>
+  <p>Tap any command to try it. Words in <i>italics</i> are examples to swap.</p>
+  <h3>Server health</h3>
+  <p class="tries"><button class="try">status report</button><button class="try">cpu</button><button class="try">memory</button><button class="try">disk space</button><button class="try">temperature</button><button class="try">uptime</button><button class="try">bandwidth</button><button class="try">swap</button><button class="try">any alerts</button></p>
+  <h3>Services &amp; processes</h3>
+  <p class="tries"><button class="try">services</button><button class="try">is tailscale running</button><button class="try">restart samba</button><button class="try">top processes</button><button class="try">what's eating memory</button></p>
+  <p>Also: <i>start / stop / restart</i> + samba, tailscale, ssh, wifi, cron, dns, avahi, thermal, yourself. <i>kill firefox</i> (asks to confirm).</p>
+  <h3>Network</h3>
+  <p class="tries"><button class="try">who's online</button><button class="try">ip address</button><button class="try">ping internet</button><button class="try">listening ports</button><button class="try">active connections</button></p>
+  <h3>Maintenance &amp; power</h3>
+  <p class="tries"><button class="try">check updates</button><button class="try">refresh updates</button><button class="try">flush caches</button><button class="try">clean logs</button><button class="try">show errors</button></p>
+  <p><i>reboot server</i> · <i>shut down</i>: both ask you to say <b>confirm</b>.</p>
+  <h3>Opening screens</h3>
+  <p class="tries"><button class="try">show processes</button><button class="try">show logs</button><button class="try">show maintenance</button><button class="try">list my shortcuts</button></p>
+  <h3>Everyday</h3>
+  <p class="tries"><button class="try">what time is it</button><button class="try">what's the date</button><button class="try">calculate 15 percent of 240</button><button class="try">square root of 144</button><button class="try">set a timer for 1 minute</button><button class="try">flip a coin</button><button class="try">roll a 20 sided die</button><button class="try">random number between 1 and 10</button><button class="try">tell me a joke</button><button class="try">repeat that</button></p>
+  <p>Also: <i>remind me in 10 minutes to check the oven</i> · <i>say hello world</i> · <i>open youtube</i> · <i>search for best pizza near me</i> · <i>party mode</i>.</p>
+  <p class="note">Timers and reminders run in your browser: keep the page open. If your phone blocks new tabs, tap the link that appears in the chat.</p>
+</section>
+
+<section id="m-confirm" data-k="confirm cancel yes no protected dangerous safety reboot shell">
+  <h2>5 · Confirmations</h2>
+  <p>Anything risky waits for you to say <b>confirm</b> (or <i>yes</i>, <i>do it</i>, <i>proceed</i>) within <b>25 seconds</b>. Say <b>cancel</b> (or <i>no</i>, <i>abort</i>, <i>never mind</i>) to drop it.</p>
+  <p>Needs confirmation: reboot · shut down · stopping a service · killing a process · lockdown · accepting file changes · running a shell command.</p>
+  <p><b>Protected services</b> can be restarted but never stopped, so you can't lock yourself out: ssh, tailscaled, NetworkManager, systemd-networkd, dbus, and ORION itself.</p>
+</section>
+
+<section id="m-shell" data-k="shell terminal run execute command root bash">
+  <h2>6 · Shell commands</h2>
+  <p>Say or type <b>run</b> followed by a Linux command, e.g. <button class="try">run uptime</button> or <i>run df -h</i>. ORION repeats the exact command and waits for <b>confirm</b>. It then runs it <b>as root</b> in <code>/root</code> for up to 30 seconds and shows the output in the chat.</p>
+  <p>A blocklist refuses commands that would wipe disks or lock you out. For example: <code>rm -rf /</code>, <code>mkfs</code>, <code>dd of=/dev/…</code>, <code>fdisk</code>, <code>passwd</code>, <code>ufw disable</code>, or stopping ssh/tailscale/orion. Speech is easy to mishear, so check the command before you confirm.</p>
+</section>
+
+<section id="m-teach" data-k="teach shortcut alias learn custom command when i say forget">
+  <h2>7 · Teaching ORION shortcuts</h2>
+  <p>Make your own phrases for any command ORION already knows:</p>
+  <ul>
+    <li><i>"When I say <b>movie time</b>, do <b>flush caches</b>"</i></li>
+    <li><i>"Make a shortcut <b>good night</b> for <b>lockdown</b>"</i></li>
+    <li><button class="try">list my shortcuts</button> · <i>forget shortcut movie time</i></li>
+  </ul>
+  <p>A shortcut can point to a chain (<i>"do status report and then security report"</i>). Shortcuts also match small mis-hearings. Manage them in <b>System → Lexicon</b>.</p>
+</section>
+
+<section id="m-lexicon" data-k="dictionary lexicon define meaning synonym antonym spell pronounce word wordnet my words">
+  <h2>8 · Dictionary (Lexicon)</h2>
+  <p>ORION carries a full English dictionary (Open English WordNet 2026: 127,365 words) on the server, so lookups are instant and work offline. Words it doesn't know are fetched once from an online dictionary and then saved.</p>
+  <p class="tries"><button class="try">define quixotic</button><button class="try">what does ephemeral mean</button><button class="try">synonyms for happy</button><button class="try">opposite of hot</button><button class="try">spell necessary</button><button class="try">how do you pronounce ubiquitous</button><button class="try">is quokka a word</button></p>
+  <h3>Your own words</h3>
+  <ul>
+    <li><i>"Remember that <b>zorp</b> means <b>a tiny server gremlin</b>"</i>, then <i>"define zorp"</i>.</li>
+    <li><i>"Forget word zorp"</i>. Or use the forms in <b>System → Lexicon</b>.</li>
+  </ul>
+</section>
+
+<section id="m-security" data-k="security shield defense threat level hardening fail2ban ban block intrusion devices scan lockdown integrity rootkit lynis port">
+  <h2>9 · Security (Shield)</h2>
+  <ul>
+    <li><b>Threat level</b>: <span class="g">GREEN</span> nothing wrong · <span class="a">AMBER</span> worth a look (failed logins, unknown device, weak score) · <span class="r">RED</span> act now (critical file changed, rootkit flagged, attack from the internet).</li>
+    <li><b>Hardening score</b>: 11 quick checks (firewall, fail2ban, SSH settings, updates, accounts, file integrity, open ports). Failing checks show how to fix them.</li>
+    <li><b>Clear issues</b>: the button under the shield lists changed files and unknown devices, then accepts and trusts them once you confirm. Only confirm what you recognise. Failed logins drop off after 24 hours.</li>
+    <li><b>Intrusion watch</b>: failed SSH logins over the last 24 hours. <b>fail2ban</b> bans an address after 5 failures in 10 minutes, for 1 hour at first, rising to 1 week for repeat offenders. Tailscale devices are never banned.</li>
+    <li><b>Block an address</b>: type it in the Block box, or say <i>"block 203.0.113.7"</i> / <i>"unblock 203 dot 0 dot 113 dot 7"</i>. ORION refuses to block itself or your Tailscale devices.</li>
+    <li><b>Devices</b>: the home LAN and Wi-Fi hotspot are swept every 10 minutes. Newcomers are flagged <span class="a">NEW</span> and announced. <i>Trust</i> the ones you know.</li>
+    <li><b>File integrity</b>: 32 critical files (passwords, sudo, SSH, cron, services) are checked every 5 minutes. If you changed one on purpose, say <i>"accept file changes"</i>.</li>
+    <li><b>Scans</b> run in the background at low priority: port scan (~15 s), rootkit scan (~20 s), Lynis full audit (~1–3 min).</li>
+    <li><b>Lockdown</b> closes file sharing and ORION to the home LAN and Wi-Fi. SSH and Tailscale stay open so you can still get in. A red banner shows while it's on. Say <i>"lift lockdown"</i> to end it.</li>
+  </ul>
+  <p class="tries"><button class="try">security report</button><button class="try">any failed logins</button><button class="try">show banned ips</button><button class="try">scan the network</button><button class="try">trust all devices</button><button class="try">check file integrity</button><button class="try">port scan</button><button class="try">port scan results</button><button class="try">run security audit</button><button class="try">audit results</button><button class="try">rootkit scan</button><button class="try">rootkit results</button></p>
+  <p><i>lockdown</i> (then <i>confirm</i>) · <i>lift lockdown</i></p>
+</section>
+
+<section id="m-alerts" data-k="alerts warnings thresholds notifications cpu memory temperature disk failed service">
+  <h2>10 · Alerts</h2>
+  <p>Alerts appear in the Alert feed, turn the status pill and Ori amber or red, and are spoken aloud. Each one says when it clears.</p>
+  <table class="mt">
+    <tr><td>CPU</td><td>above 90% for 30 seconds</td></tr>
+    <tr><td>Memory</td><td>above 90% for 15 seconds</td></tr>
+    <tr><td>Temperature</td><td>above 80 °C for 10 seconds (critical)</td></tr>
+    <tr><td>Disk</td><td>root disk above 90% full</td></tr>
+    <tr><td>Services</td><td>any watched service fails (critical)</td></tr>
+    <tr><td>Security</td><td>login attack in progress, new device, critical file changed</td></tr>
+  </table>
+</section>
+
+<section id="m-pet" data-k="pet dog byte feed play fetch walk sleep tricks name rename stats hunger happiness energy">
+  <h2>11 · Byte the dog</h2>
+  <p>Byte lives on the server, so every device sees the same dog, and it gets hungry even while the page is closed.</p>
+  <ul>
+    <li><b>Tap</b> Byte to pet it. <b>Drag</b> to turn the view.</li>
+    <li><b>Fullness</b> drops 4%/hour, <b>happiness</b> 3%/hour, <b>energy</b> 2.5%/hour. Bars turn amber below 50% and red below 25%.</li>
+    <li>Byte falls asleep at night (11 pm – 7 am) or when exhausted, and wakes when rested. While asleep it only accepts pets; wake it first for anything else.</li>
+    <li>Play and walks need energy; Byte refuses food when full.</li>
+  </ul>
+  <p class="tries"><button class="try">how's the dog</button><button class="try">feed the dog</button><button class="try">give the dog a treat</button><button class="try">play fetch</button><button class="try">walk the dog</button><button class="try">dog sit</button><button class="try">dog roll over</button><button class="try">dog speak</button><button class="try">dog shake</button><button class="try">dog spin</button><button class="try">good boy</button></p>
+  <p><i>name the dog Pixel</i> · <i>dog go to sleep</i> · <i>wake up the dog</i></p>
+</section>
+
+<section id="m-ori" data-k="ori robot mascot mood face">
+  <h2>12 · Ori the robot</h2>
+  <p>Ori is ORION's face. Its eye follows your finger or mouse, and it blinks and talks when ORION speaks. Its mood shows the server's state:</p>
+  <table class="mt">
+    <tr><td>Cyan, calm</td><td>all is well</td></tr>
+    <tr><td>Happy eyes, hop</td><td>a command worked</td></tr>
+    <tr><td>Amber / red</td><td>the server is strained, or there is a security concern</td></tr>
+    <tr><td>Head tilt, "?"</td><td>it didn't understand</td></tr>
+    <tr><td>Eyes closed, "z"</td><td>no activity for 3 minutes</td></tr>
+  </table>
+  <p>Tap Ori for a cheeky remark.</p>
+</section>
+
+<section id="m-safety" data-k="safety security no login password access who can reach privacy firewall">
+  <h2>13 · Safety &amp; privacy</h2>
+  <ul>
+    <li><b>No login</b>: anyone on your Tailscale account's devices or your home network can use ORION, including reboots and root shell commands. The firewall set up at install keeps the internet out.</li>
+    <li>Websites you visit can't send commands to ORION. It only accepts requests made to its own addresses, carrying a special header that other sites can't send.</li>
+    <li>Never forward port 8443 on your router to the internet.</li>
+    <li>Voice: Chrome turns your speech into text using Google's service. Replies are spoken by your device. Dictionary misses send only the single word to the online dictionary.</li>
+  </ul>
+</section>
+
+<section id="m-trouble" data-k="troubleshooting problem help not working mic blocked slow link lost offline voice silent error">
+  <h2>14 · Troubleshooting</h2>
+  <dl>
+    <dt>The page won't load</dt><dd>Is the Tailscale app connected? Try the number address. If the server is off or rebooting, wait a minute.</dd>
+    <dt>Status shows "LINK LOST"</dt><dd>ORION stopped answering: the server is offline, rebooting, or Tailscale dropped. It recovers by itself when the link returns.</dd>
+    <dt>Mic button does nothing / "Microphone blocked"</dt><dd>Allow the microphone: tap the icon left of the address → Permissions → Microphone → Allow. If Chrome still refuses because of the certificate, ask for real Tailscale HTTPS certificates to be switched on. Use Chrome, Edge or Safari.</dd>
+    <dt>No voice replies</dt><dd>Tap the page once (browsers need a tap before they speak), check <b>Speak replies</b>, and check the phone's media volume.</dd>
+    <dt>Wake word stops working</dt><dd>Phones turn the mic off when the screen locks or you switch apps. Keep ORION open and on screen.</dd>
+    <dt>Commands feel slow away from home</dt><dd>Tailscale is routing through a relay (~0.3–1 s). At home, use the server's local address.</dd>
+    <dt>"I don't know how to do that yet"</dt><dd>Try other words, check this reference, or teach a shortcut (section 7).</dd>
+    <dt>3D scenes are blank</dt><dd>Your browser has WebGL turned off. Everything else still works.</dd>
+  </dl>
+  <h3>For admins (SSH)</h3>
+  <table class="mt">
+    <tr><td>Restart ORION</td><td><code>sudo systemctl restart orion</code></td></tr>
+    <tr><td>ORION's logs</td><td><code>journalctl -u orion -n 100</code></td></tr>
+    <tr><td>Code</td><td><code>/opt/orion</code></td></tr>
+    <tr><td>Saved state (dog, dictionary, devices, scans)</td><td><code>/var/lib/orion</code></td></tr>
+    <tr><td>Certificate</td><td><code>/etc/orion</code></td></tr>
+    <tr><td>Settings</td><td><code>/etc/orion/orion.env</code></td></tr>
+  </table>
+</section>
+
+<section id="m-credits" data-k="credits licenses about attribution wordnet three.js">
+  <h2>15 · Credits</h2>
+  <ul>
+    <li><b>three.js</b> 0.187 (MIT licence) for the 3D graphics.</li>
+    <li><b>Open English WordNet 2026</b> (CC BY 4.0) for the offline dictionary.</li>
+    <li><b>dictionaryapi.dev</b> and <b>Datamuse</b> as online word sources.</li>
+    <li>fail2ban, nmap, arp-scan, Lynis, chkrootkit for security; Flask and psutil for the server.</li>
+  </ul>
+</section>

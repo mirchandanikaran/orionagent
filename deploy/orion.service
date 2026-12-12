@@ -1,0 +1,18 @@
+[Unit]
+Description=ORION server command center
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/orion
+ExecStart=/usr/bin/python3 /opt/orion/app.py
+EnvironmentFile=-/etc/orion/orion.env
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=3
+Nice=5
+MemoryMax=200M
+
+[Install]
+WantedBy=multi-user.target
